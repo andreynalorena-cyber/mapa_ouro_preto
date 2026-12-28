@@ -169,6 +169,18 @@ function renderWeather(side){
    const min=day.temperature_2m_min?.[0],max=day.temperature_2m_max?.[0],prob=day.precipitation_probability_max?.[0],rain=day.precipitation_sum?.[0];
    daily.innerHTML="<b>Hoje</b>"+(min!==undefined&&max!==undefined?Math.round(min)+"° / "+Math.round(max)+"°":"Sem resumo diário")+(prob!==undefined?" · prob. de chuva até "+Math.round(prob)+"%":"")+(rain!==undefined?" · chuva "+Number(rain).toFixed(1)+" mm":"");
    card.appendChild(daily);
+   const tripIndex=Array.isArray(day.time)?day.time.indexOf(weatherTripDate):-1;
+   const trip=document.createElement("div");trip.className="weather-trip";
+   if(tripIndex>=0){
+    const tripIcon=weatherInfo(day.weather_code?.[tripIndex]??-1);
+    const tmin=day.temperature_2m_min?.[tripIndex],tmax=day.temperature_2m_max?.[tripIndex],tprob=day.precipitation_probability_max?.[tripIndex],train=day.precipitation_sum?.[tripIndex];
+    trip.innerHTML="<b>Dia do passeio · 30/01</b>"+tripIcon[0]+" "+tripIcon[1]+"<br>"+(tmin!==undefined&&tmax!==undefined?Math.round(tmin)+"° a "+Math.round(tmax)+"°":"Temperatura indisponível")+(tprob!==undefined?" · prob. de chuva até "+Math.round(tprob)+"%":"")+(train!==undefined?" · acumulado "+Number(train).toFixed(1)+" mm":"");
+   }else if(weatherTripDaysAway()<=16){
+    trip.innerHTML="<b>Dia do passeio · 30/01</b>Previsão diária específica ainda não retornada para este local. Consulte novamente mais tarde.";
+   }else{
+    trip.innerHTML="<b>Dia do passeio · 30/01</b>Fora da janela de previsão de 16 dias. A previsão específica aparecerá automaticamente quando a data se aproximar.";
+   }
+   card.appendChild(trip);
    const currentTime=document.createElement("div");currentTime.className="weather-updated";currentTime.textContent="Dados do modelo: "+weatherTime(c.time);card.appendChild(currentTime);
   }
   grid.appendChild(card);
@@ -177,7 +189,7 @@ function renderWeather(side){
  if(days>16){
   tripNote.innerHTML="<b>Previsão para o passeio — sábado, 30/01/2027</b><br>Faltam "+days+" dias. Ainda está cedo para uma previsão diária confiável: o serviço disponibiliza até 16 dias de previsão. A aba poderá mostrar a previsão específica conforme a data se aproximar.";
  }else if(days>0){
-  tripNote.innerHTML="<b>Previsão para o passeio — sábado, 30/01/2027</b><br>A data já está dentro da janela de previsão. Consulte os resumos do dia nas localidades acima; os modelos ainda podem mudar, então vale conferir novamente perto da saída.";
+  tripNote.innerHTML="<b>Previsão para o passeio — sábado, 30/01/2027</b><br>A data está dentro da janela de até 16 dias. Cada cartão mostrará o resumo específico do dia 30 assim que o modelo disponibilizar os dados para a localidade; a previsão ainda pode mudar.";
  }else{
   tripNote.innerHTML="<b>Previsão do passeio — 30/01/2027</b><br>Data do passeio alcançada ou já passada. As condições atuais continuam disponíveis acima.";
  }
