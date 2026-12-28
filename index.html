@@ -3,10 +3,10 @@
 <title>Mapa da viagem — Ouro Preto, Andorinhas e Mariana</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Arial,sans-serif;background:#f5f4ef;color:#26312d}header{padding:14px 18px;background:white;border-bottom:1px solid #ddd}h1{font-size:21px;margin:0 0 3px}header p{margin:0;color:#68736d;font-size:12px}.tabs{display:flex;gap:7px;padding:10px 12px;background:white;border-bottom:1px solid #ddd;overflow:auto}.tabs button,.filter{border:1px solid #ddd;border-radius:20px;background:white;padding:8px 12px;font-weight:650;white-space:nowrap;cursor:pointer}.tabs button.active{background:#e8efe8;border-color:#93ad96;color:#2e5738}.layout{display:grid;grid-template-columns:350px 1fr;height:calc(100vh - 118px)}aside{background:white;border-right:1px solid #ddd;padding:13px;overflow:auto}#map{height:100%;min-height:500px}.kicker{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#68736d;font-weight:750}h2{font-size:18px;margin:4px 0}.intro{font-size:12px;color:#68736d;margin:0 0 10px}.filters{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 12px}.filter{font-size:11px;padding:5px 8px}.filter.off{opacity:.4;text-decoration:line-through}.group{margin:12px 0}.group h3{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#68736d;margin:0 0 5px}.place{border:1px solid #e2e0d8;border-radius:9px;padding:8px;margin:5px 0;cursor:pointer}.place:hover{background:#fbfcfa;border-color:#9bb09e}.place b{font-size:12px;display:block}.place small{font-size:11px;color:#68736d;display:block;margin-top:2px}.routebox{padding:10px;background:#f0f4ef;border-radius:10px;margin:10px 0}.routebox b{font-size:12px}.routebox p,.note{font-size:11px;color:#59675d}.routebtn{display:block;text-align:center;padding:8px;border-radius:8px;background:#365e42;color:white;text-decoration:none;font-size:12px;font-weight:650}.timeline{margin:10px 0}.stoprow{display:grid;grid-template-columns:86px 1fr;gap:8px;margin:8px 0;align-items:start}.time{font-size:11px;font-weight:750;color:#365e42;padding-top:10px}.stop{border-left:3px solid #b6c8b6;background:#fbfbf8;padding:8px 10px;border-radius:0 8px 8px 0}.stop b{font-size:12px}.stop small{display:block;color:#68736d;font-size:11px;margin-top:3px}.stop a{display:inline-block;margin-top:5px;font-size:11px;color:#315f80}.note{padding:9px;background:#f7f6f1;border-radius:9px;margin-top:10px}.leaflet-popup-content{font:12px/1.4 system-ui,sans-serif}@media(max-width:760px){.layout{display:flex;flex-direction:column;height:auto}#map{order:0;height:53vh;min-height:350px}aside{order:1;max-height:none;border:0}.tabs{padding:8px}header{padding:12px}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Arial,sans-serif;background:#f5f4ef;color:#26312d}header{padding:14px 18px;background:white;border-bottom:1px solid #ddd}h1{font-size:21px;margin:0 0 3px}header p{margin:0;color:#68736d;font-size:12px}.tabs{display:flex;gap:7px;padding:10px 12px;background:white;border-bottom:1px solid #ddd;overflow:auto}.tabs button,.filter{border:1px solid #ddd;border-radius:20px;background:white;padding:8px 12px;font-weight:650;white-space:nowrap;cursor:pointer}.tabs button.active{background:#e8efe8;border-color:#93ad96;color:#2e5738}.layout{display:grid;grid-template-columns:350px 1fr;height:calc(100vh - 118px)}aside{background:white;border-right:1px solid #ddd;padding:13px;overflow:auto}#map{height:100%;min-height:500px}.kicker{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#68736d;font-weight:750}h2{font-size:18px;margin:4px 0}.intro{font-size:12px;color:#68736d;margin:0 0 10px}.filters{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 12px}.filter{font-size:11px;padding:5px 8px}.filter.off{opacity:.4;text-decoration:line-through}.group{margin:12px 0}.group h3{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#68736d;margin:0 0 5px}.place{border:1px solid #e2e0d8;border-radius:9px;padding:8px;margin:5px 0;cursor:pointer}.place:hover{background:#fbfcfa;border-color:#9bb09e}.place b{font-size:12px;display:block}.place small{font-size:11px;color:#68736d;display:block;margin-top:2px}.routebox{padding:10px;background:#f0f4ef;border-radius:10px;margin:10px 0}.routebox b{font-size:12px}.routebox p,.note{font-size:11px;color:#59675d}.routebtn{display:block;text-align:center;padding:8px;border-radius:8px;background:#365e42;color:white;text-decoration:none;font-size:12px;font-weight:650}.layout.checklist{display:block;height:auto;min-height:calc(100vh - 118px)}.layout.checklist #map{display:none}.layout.checklist aside{border:0;width:100%;max-width:1050px;margin:0 auto;padding:18px;overflow:visible}.check-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.check-summary{font-size:12px;color:#68736d}.check-progress{height:8px;background:#e7e5dd;border-radius:99px;overflow:hidden;margin:9px 0 15px}.check-progress>div{height:100%;background:#477a5b;width:0;transition:width .2s}.check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.check-card{border:1px solid #e2e0d8;border-radius:12px;padding:13px;background:#fff}.check-card h3{font-size:14px;margin:0 0 9px}.check-card .hint{font-size:11px;color:#68736d;margin:-4px 0 8px}.check-item{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-top:1px solid #f0eee8;font-size:13px;cursor:pointer}.check-item:first-of-type{border-top:0}.check-item input{margin:2px 0 0;accent-color:#477a5b;width:16px;height:16px;flex:0 0 auto}.check-item span{flex:1}.check-item input:checked+span{text-decoration:line-through;color:#7a827d}.check-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.check-reset{border:1px solid #ddd;border-radius:20px;padding:7px 11px;background:#fff;color:#46534b;cursor:pointer;font-size:11px}.check-storage{font-size:11px;color:#68736d;margin-top:12px}.timeline{margin:10px 0}.stoprow{display:grid;grid-template-columns:86px 1fr;gap:8px;margin:8px 0;align-items:start}.time{font-size:11px;font-weight:750;color:#365e42;padding-top:10px}.stop{border-left:3px solid #b6c8b6;background:#fbfbf8;padding:8px 10px;border-radius:0 8px 8px 0}.stop b{font-size:12px}.stop small{display:block;color:#68736d;font-size:11px;margin-top:3px}.stop a{display:inline-block;margin-top:5px;font-size:11px;color:#315f80}.note{padding:9px;background:#f7f6f1;border-radius:9px;margin-top:10px}.leaflet-popup-content{font:12px/1.4 system-ui,sans-serif}@media(max-width:760px){.layout{display:flex;flex-direction:column;height:auto}#map{order:0;height:53vh;min-height:350px}aside{order:1;max-height:none;border:0}.tabs{padding:8px}header{padding:12px}}
 </style></head><body>
 <header><h1>Mapa da viagem</h1><p>Ouro Preto • Parque das Andorinhas • Mariana | 30 de janeiro de 2027</p></header>
-<nav class="tabs"><button data-view="ouro" class="active">Ouro Preto</button><button data-view="parque">Parque das Andorinhas</button><button data-view="mariana">Mariana</button><button data-view="rota">Trajeto completo</button><button data-view="roteiro">Roteiro do dia</button></nav>
+<nav class="tabs"><button data-view="ouro" class="active">Ouro Preto</button><button data-view="parque">Parque das Andorinhas</button><button data-view="mariana">Mariana</button><button data-view="rota">Trajeto completo</button><button data-view="roteiro">Roteiro do dia</button><button data-view="checklist">Checklist</button></nav>
 <div class="layout"><div id="map" aria-label="Mapa interativo dos destinos"></div><aside><div id="side"></div></aside></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -19,7 +19,82 @@ const markers=points.map(p=>L.circleMarker([p.lat,p.lng],{radius:8,color:"#fff",
 const cfg={ouro:{title:"Ouro Preto",intro:"Centro histórico, museus, artesanato, retirada do Passaporte Estrada Real e serviços de apoio.",center:[-20.3853,-43.5040],zoom:15,views:["ouro"]},parque:{title:"Parque das Andorinhas",intro:"Entrada, cachoeira e mirante. Os pontos internos são aproximados; confirme trilhas e acesso com a equipe do parque.",center:[-20.405,-43.506],zoom:14,views:["parque"]},mariana:{title:"Mariana",intro:"Centro histórico, Museu de Mariana, carimbo da Estrada Real, farmácias e atendimento de urgência.",center:[-20.378,-43.416],zoom:15,views:["mariana"]},rota:{title:"Trajeto completo",intro:"Visão geral de todas as etapas, desde a parada no Jeca Tatu até o retorno por Mariana.",center:[-20.30,-43.62],zoom:9,views:["ouro","parque","mariana","rota"]},roteiro:{title:"Roteiro do dia",intro:"Sequência sugerida com horários de referência. Os tempos são estimativas e podem mudar conforme trânsito, estacionamento, clima e duração das visitas.",center:[-20.30,-43.62],zoom:9,views:["ouro","parque","mariana","rota"]}};
 let current="ouro",enabled=new Set(Object.keys(labels));
 function google(a){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(a)}
-function render(){const c=cfg[current],side=document.getElementById("side");side.innerHTML='<div class="kicker">Área selecionada</div><h2>'+c.title+'</h2><p class="intro">'+c.intro+'</p><div class="kicker">Categorias</div><div class="filters" id="filters"></div><div id="routearea"></div><div class="group" id="list"></div><div class="note">Os marcadores são posições de referência aproximadas. Confirme o endereço exato no Google Maps antes de se deslocar. Endereços e telefones são referências de planejamento; confirme funcionamento antes da viagem. Em emergência médica grave, ligue 192 (SAMU). O mapa precisa de internet para carregar as ruas.</div>';
+
+const checklistGroups=[
+ {title:"Itens individuais",hint:"Cada pessoa confere sua própria mochila ou bolsa.",items:[
+  ["doc","Documento oficial com foto (RG ou CNH)"],
+  ["codigo","Código de cadastro do Passaporte Estrada Real salvo no celular"],
+  ["alimento","1 kg de alimento não perecível por passaporte físico a retirar"],
+  ["calcado","Tênis confortável com sola aderente para as ladeiras e trilhas"],
+  ["agua","Garrafa de água"],
+  ["protetor","Protetor solar, boné ou chapéu e óculos de sol"],
+  ["chuva","Capa de chuva ou guarda-chuva"],
+  ["celular","Celular carregado e carregador"],
+  ["bateria","Bateria externa (power bank), se tiver"],
+  ["roupa","Roupa extra e toalha pequena (opcional para o parque)"],
+  ["dinheiro","Cartão, Pix e algum dinheiro para emergências"],
+  ["uso-pessoal","Itens pessoais e medicamentos de uso habitual, se houver"]
+ ]},
+ {title:"Itens compartilhados",hint:"Combinar quem leva cada item e em qual carro.",items:[
+  ["agua-extra","Água extra para o grupo"],
+  ["lanches","Lanches simples para o caminho"],
+  ["lixo","Sacolas para recolher o lixo e lenços de papel"],
+  ["primeiros","Kit básico de primeiros socorros"],
+  ["cabo-carro","Cabo USB ou adaptador veicular para carregar celulares"],
+  ["guarda","Guarda-chuva extra ou capa reserva"],
+  ["documentos-carro","Documentos dos veículos e CNH dos motoristas"],
+  ["combustivel","Combustível conferido nos dois carros"],
+  ["pneu","Estepe, macaco, chave de roda e triângulo conferidos"]
+ ]},
+ {title:"Conferir antes de sair",hint:"Pendências de organização do grupo.",items:[
+  ["encontro","Definir e compartilhar o ponto de encontro dos dois carros"],
+  ["motoristas","Confirmar motoristas, passageiros e telefones de contato"],
+  ["jeca","Confirmar funcionamento e horário do Museu Jeca Tatu"],
+  ["guignard","Confirmar visitação do Museu Casa Guignard"],
+  ["passaporte","Confirmar retirada do passaporte e levar o código individual"],
+  ["almoco","Reconfirmar preço e funcionamento do restaurante escolhido"],
+  ["clima","Conferir previsão do tempo para Ouro Preto e Mariana"],
+  ["parque","Confirmar acesso e condições das trilhas no Parque das Andorinhas"],
+  ["rota","Conferir combustível, trânsito, pedágios e rota antes da partida"]
+ ]}
+];
+const checklistKey="ouro-preto-andorinhas-mariana-checklist-v1";
+function readChecklist(){
+ try{return JSON.parse(localStorage.getItem(checklistKey)||"{}")}catch(e){return {}}
+}
+function renderChecklist(side){
+ const saved=readChecklist();
+ const total=checklistGroups.reduce((n,g)=>n+g.items.length,0);
+ const done=checklistGroups.reduce((n,g)=>n+g.items.filter(i=>!!saved[i[0]]).length,0);
+ side.innerHTML='<div class="check-top"><div><div class="kicker">Organização da viagem</div><h2>Checklist do grupo</h2><p class="intro">Marque os itens conforme forem sendo separados e conferidos.</p></div><div class="check-actions"><span class="check-summary" id="check-summary">'+done+' de '+total+' itens concluídos</span><button class="check-reset" id="check-reset" type="button">Limpar marcações deste aparelho</button></div></div><div class="check-progress"><div id="check-progress-fill" style="width:'+Math.round(done/total*100)+'%"></div></div><div class="check-grid" id="check-grid"></div><div class="check-storage">As marcações ficam salvas neste navegador e aparelho. Cada pessoa terá seu próprio progresso; as marcações não são sincronizadas entre os participantes.</div>';
+ const grid=document.getElementById("check-grid");
+ checklistGroups.forEach((g,gi)=>{
+  const card=document.createElement("section");card.className="check-card";
+  const title=document.createElement("h3");title.textContent=g.title;card.appendChild(title);
+  const hint=document.createElement("p");hint.className="hint";hint.textContent=g.hint;card.appendChild(hint);
+  g.items.forEach(([id,label])=>{
+   const row=document.createElement("label");row.className="check-item";
+   const input=document.createElement("input");input.type="checkbox";input.checked=!!saved[id];input.dataset.checkId=id;
+   const text=document.createElement("span");text.textContent=label;
+   row.appendChild(input);row.appendChild(text);card.appendChild(row);
+  });
+  grid.appendChild(card);
+ });
+ grid.addEventListener("change",e=>{
+  if(!e.target.matches("input[data-check-id]"))return;
+  const state=readChecklist();state[e.target.dataset.checkId]=e.target.checked;
+  try{localStorage.setItem(checklistKey,JSON.stringify(state))}catch(err){}
+  const count=checklistGroups.reduce((n,g)=>n+g.items.filter(i=>!!state[i[0]]).length,0);
+  document.getElementById("check-summary").textContent=count+" de "+total+" itens concluídos";
+  document.getElementById("check-progress-fill").style.width=Math.round(count/total*100)+"%";
+ });
+ document.getElementById("check-reset").addEventListener("click",()=>{
+  if(!confirm("Limpar todas as marcações salvas neste aparelho?"))return;
+  try{localStorage.removeItem(checklistKey)}catch(e){}
+  renderChecklist(side);
+ });
+}
+function render(){const side=document.getElementById("side");if(current==="checklist"){markers.forEach(m=>{if(map.hasLayer(m))map.removeLayer(m)});renderChecklist(side);return;}const c=cfg[current];side.innerHTML='<div class="kicker">Área selecionada</div><h2>'+c.title+'</h2><p class="intro">'+c.intro+'</p><div class="kicker">Categorias</div><div class="filters" id="filters"></div><div id="routearea"></div><div class="group" id="list"></div><div class="note">Os marcadores são posições de referência aproximadas. Confirme o endereço exato no Google Maps antes de se deslocar. Endereços e telefones são referências de planejamento; confirme funcionamento antes da viagem. Em emergência médica grave, ligue 192 (SAMU). O mapa precisa de internet para carregar as ruas.</div>';
 const f=document.getElementById("filters");Object.entries(labels).forEach(([k,v])=>{const b=document.createElement("button");b.className="filter"+(enabled.has(k)?"":" off");b.textContent=v;b.onclick=()=>{enabled.has(k)?enabled.delete(k):enabled.add(k);render()};f.appendChild(b)});
 const ra=document.getElementById("routearea");
 if(current==="rota")ra.innerHTML='<div class="routebox"><b>Contagem → Ouro Preto → Parque das Andorinhas → Mariana → Contagem</b><p>Estimativa anterior: 240,7 km e cerca de 4h25 de direção, sem paradas. Use a rota atualizada para navegação.</p><a class="routebtn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Contagem%2C+MG&destination=Contagem%2C+MG&waypoints=Museu+Jeca+Tatu%2C+BR-356+km+450%2C+Itabirito%2C+MG%7CMuseu+Casa+Guignard%2C+Rua+Conde+de+Bobadela+110%2C+Ouro+Preto%2C+MG%7CParque+Natural+Municipal+das+Andorinhas%2C+Ouro+Preto%2C+MG%7CPousada+Contos+de+Minas%2C+Mariana%2C+MG">Abrir rota de carro no Google Maps</a></div>';
@@ -44,6 +119,6 @@ const groups={};points.forEach((p,i)=>{if(c.views.includes(p.v)&&enabled.has(p.c
 const list=document.getElementById("list");Object.entries(groups).forEach(([name,items])=>{const g=document.createElement("section"),h=document.createElement("h3");g.className="group";h.textContent=name;g.appendChild(h);items.forEach(({p,i})=>{const el=document.createElement("div");el.className="place";el.innerHTML="<b>"+p.n+"</b><small>"+p.a+"</small>";el.onclick=()=>{map.setView([p.lat,p.lng],17);markers[i].openPopup()};g.appendChild(el)});list.appendChild(g)});
 markers.forEach((m,i)=>{const p=points[i],visible=c.views.includes(p.v)&&enabled.has(p.c);if(visible&&!map.hasLayer(m))m.addTo(map);if(!visible&&map.hasLayer(m))map.removeLayer(m)});
 }
-function show(v){current=v;const c=cfg[v];map.setView(c.center,c.zoom);document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.view===v));render();setTimeout(()=>map.invalidateSize(),80)}
+function show(v){current=v;const layout=document.querySelector(".layout");layout.classList.toggle("checklist",v==="checklist");if(v!=="checklist"){const c=cfg[v];map.setView(c.center,c.zoom);}document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.view===v));render();if(v!=="checklist")setTimeout(()=>map.invalidateSize(),80)}
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));show("ouro");
 </script></body></html>
