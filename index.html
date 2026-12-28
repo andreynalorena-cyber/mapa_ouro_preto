@@ -157,11 +157,19 @@ function renderWeather(side){
    const main=document.createElement("div");main.className="weather-main";
    main.innerHTML='<span class="weather-emoji">'+icon[0]+'</span><div><div class="weather-temp">'+Math.round(c.temperature_2m)+'°C</div><div class="weather-desc">'+icon[1]+'</div></div>';card.appendChild(main);
    const stats=document.createElement("div");stats.className="weather-stats";
+   const hourly=d.hourly||{};
+   const hourIndex=Array.isArray(hourly.time)?hourly.time.findIndex(t=>new Date(t).getTime()>=new Date(c.time).getTime()):-1;
+   const nextProb=hourIndex>=0?(hourly.precipitation_probability||[]).slice(hourIndex,hourIndex+6).filter(v=>v!==null):[];
+   const nextRain=hourIndex>=0?(hourly.precipitation||[]).slice(hourIndex,hourIndex+6).filter(v=>v!==null):[];
+   const prob6=nextProb.length?Math.max(...nextProb):null;
+   const rain6=nextRain.length?nextRain.reduce((a,b)=>a+b,0):null;
    const vals=[
     ["Sensação",""+Math.round(c.apparent_temperature)+"°C"],
     ["Umidade",""+Math.round(c.relative_humidity_2m)+"%"],
     ["Chuva agora",""+Number(c.precipitation||0).toFixed(1)+" mm"],
-    ["Vento",""+Math.round(c.wind_speed_10m||0)+" km/h"]
+    ["Vento",""+Math.round(c.wind_speed_10m||0)+" km/h"],
+    ["Chuva nas próximas 6h",prob6===null?"—":Math.round(prob6)+"%"],
+    ["Volume previsto em 6h",rain6===null?"—":rain6.toFixed(1)+" mm"]
    ];
    vals.forEach(([label,value])=>{const box=document.createElement("div");box.className="weather-stat";box.innerHTML="<b>"+value+"</b><small>"+label+"</small>";stats.appendChild(box)});
    card.appendChild(stats);
